@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Diagnóstico Tributário – Drogaria Droga Silva Ltda</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: 12px;
+      color: #1a1a2e;
+      background: #f0f2f5;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 20px auto;
+      background: #ffffff;
+      padding: 0;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+
+    /* HEADER */
+    .header {
+      background: linear-gradient(135deg, #1a237e 0%, #0d47a1 60%, #1565c0 100%);
+      color: white;
+      padding: 32px 40px 24px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .header::after {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      width: 160px;
+      height: 160px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50%;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+    .header-badge {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .header h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .header h2 {
+      font-size: 14px;
+      font-weight: 400;
+      opacity: 0.85;
+    }
+    .header-meta {
+      display: flex;
+      gap: 24px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.2);
+    }
+    .header-meta-item { font-size: 10px; opacity: 0.8; }
+    .header-meta-item strong { display: block; font-size: 11px; opacity: 1; font-weight: 600; }
+
+    /* ALERTA TOTAL */
+    .total-banner {
+      background: linear-gradient(135deg, #e53935, #c62828);
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .total-banner-label { font-size: 11px; font-weight: 500; opacity: 0.9; text-transform: uppercase; letter-spacing: 1px; }
+    .total-banner-value { font-size: 28px; font-weight: 800; letter-spacing: -1px; }
+    .total-banner-sub { font-size: 10px; opacity: 0.8; margin-top: 2px; }
+    .total-banner-right { text-align: right; }
+    .total-banner-pills { display: flex; gap: 8px; margin-top: 8px; }
+    .pill {
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 9.5px;
+      font-weight: 600;
+    }
+
+    /* CONTENT */
+    .content { padding: 28px 40px; }
+
+    /* SECTIONS */
+    .section { margin-bottom: 28px; }
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1a237e;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #1a237e;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-number {
+      background: #1a237e;
+      color: white;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* CARDS DE IDENTIFICAÇÃO */
+    .id-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .id-item {
+      background: #f8f9ff;
+      border: 1px solid #e3e7f5;
+      border-radius: 6px;
+      padding: 10px 14px;
+    }
+    .id-label { font-size: 9px; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
+    .id-value { font-size: 12px; color: #1a1a2e; font-weight: 600; margin-top: 2px; }
+
+    /* RESUMO EXECUTIVO */
+    .resumo-box {
+      background: linear-gradient(135deg, #e8eaf6, #f3f4fd);
+      border: 1px solid #c5cae9;
+      border-left: 4px solid #1a237e;
+      border-radius: 8px;
+      padding: 16px 20px;
+      line-height: 1.7;
+      color: #2c2c54;
+      font-size: 11.5px;
+    }
+    .resumo-box p { margin-bottom: 8px; }
+    .resumo-box p:last-child { margin-bottom: 0; }
+
+    /* TABELAS */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+    thead th {
+      background: #1a237e;
+      color: white;
+      padding: 9px 12px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    tbody tr:nth-child(even) { background: #f8f9ff; }
+    tbody tr:hover { background: #eef0fb; }
+    tbody td { padding: 8px 12px; border-bottom: 1px solid #e8eaf6; color: #1a1a2e; }
+    tbody td.valor { text-align: right; font-weight: 600; font-family: monospace; font-size: 11px; }
+    tfoot td {
+      background: #1a237e;
+      color: white;
+      padding: 10px 12px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+    tfoot td.valor { text-align: right; font-family: monospace; }
+
+    /* VISÃO GERAL CARDS */
+    .overview-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .ov-card {
+      border-radius: 8px;
+      padding: 14px;
+      text-align: center;
+    }
+    .ov-card.blue { background: #e3f2fd; border: 1px solid #90caf9; }
+    .ov-card.green { background: #e8f5e9; border: 1px solid #a5d6a7; }
+    .ov-card.orange { background: #fff3e0; border: 1px solid #ffcc80; }
+    .ov-card.purple { background: #f3e5f5; border: 1px solid #ce93d8; }
+    .ov-card-label { font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: #555; }
+    .ov-card-value { font-size: 13px; font-weight: 800; margin-top: 4px; color: #1a1a2e; }
+    .ov-card-sub { font-size: 9px; color: #777; margin-top: 2px; }
+
+    /* TOTAL CARD */
+    .total-card {
+      background: linear-gradient(135deg, #1a237e, #0d47a1);
+      color: white;
+      border-radius: 8px;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .total-card-label { font-size: 10px; opacity: 0.85; text-transform: uppercase; letter-spacing: 1px; }
+    .total-card-value { font-size: 22px; font-weight: 800; }
+
+    /* ALERTAS */
+    .alert {
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-top: 10px;
+      font-size: 11px;
+      line-height: 1.5;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .alert.danger { background: #ffebee; border: 1px solid #ef9a9a; border-left: 4px solid #e53935; }
+    .alert.warning { background: #fff8e1; border: 1px solid #ffe082; border-left: 4px solid #f9a825; }
+    .alert.info { background: #e3f2fd; border: 1px solid #90caf9; border-left: 4px solid #1565c0; }
+    .alert-icon { font-size: 16px; line-height: 1; flex-shrink: 0; }
+    .alert strong { display: block; margin-bottom: 2px; }
+
+    /* PARCELAMENTO */
+    .parc-summary {
+      background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+      border: 1px solid #a5d6a7;
+      border-radius: 8px;
+      padding: 16px 20px;
+      display: flex;
+      gap: 30px;
+      margin-top: 12px;
+    }
+    .parc-item { text-align: center; flex: 1; }
+    .parc-item-label { font-size: 9px; text-transform: uppercase; letter-spacing: 0.5px; color: #555; font-weight: 600; }
+    .parc-item-value { font-size: 16px; font-weight: 800; color: #2e7d32; margin-top: 4px; }
+    .parc-item-sub { font-size: 9px; color: #777; margin-top: 2px; }
+    .parc-divider { border-left: 1px solid #c8e6c9; }
+
+    /* PASSOS */
+    .steps { display: flex; flex-direction: column; gap: 8px; }
+    .step {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: #f8f9ff;
+      border: 1px solid #e3e7f5;
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .step-badge {
+      min-width: 52px;
+      text-align: center;
+      border-radius: 6px;
+      padding: 4px 6px;
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .step-badge.urgente { background: #ffebee; color: #c62828; border: 1px solid #ef9a9a; }
+    .step-badge.alta { background: #fff3e0; color: #e65100; border: 1px solid #ffcc80; }
+    .step-badge.media { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+    .step-badge.planej { background: #f3e5f5; color: #6a1b9a; border: 1px solid #ce93d8; }
+    .step-content strong { display: block; font-size: 11px; color: #1a1a2e; margin-bottom: 2px; }
+    .step-content span { font-size: 10.5px; color: #555; }
+
+    /* STATUS TAGS */
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-size: 9.5px;
+      font-weight: 600;
+    }
+    .tag.ajuizada { background: #ffebee; color: #c62828; }
+    .tag.cobranca { background: #fff3e0; color: #e65100; }
+    .tag.cobrada { background: #e8f5e9; color: #2e7d32; }
+    .tag.ajuizar { background: #fce4ec; color: #ad1457; }
+
+    /* FOOTER */
+    .footer {
+      background: #1a237e;
+      color: rgba(255,255,255,0.75);
+      padding: 14px 40px;
+      font-size: 9.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .footer strong { color: white; }
+
+    /* PRINT */
+    @media print {
+      body { background: white; }
+      .page { margin: 0; box-shadow: none; width: 100%; }
+      .section { page-break-inside: avoid; }
+    }
+
+    /* DIVIDER */
+    .divider { border: none; border-top: 1px solid #e8eaf6; margin: 6px 0 14px; }
+
+    .subtitle {
+      font-size: 10px;
+      color: #6b7280;
+      margin-top: -10px;
+      margin-bottom: 12px;
+    }
+
+    .grupo-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1a237e;
+      margin: 16px 0 8px;
+      padding: 6px 12px;
+      background: #e8eaf6;
+      border-radius: 4px;
+    }
+
+    .nota {
+      font-size: 10px;
+      color: #555;
+      font-style: italic;
+      margin-top: 6px;
+      padding: 6px 10px;
+      background: #fafafa;
+      border-left: 3px solid #ccc;
+      border-radius: 0 4px 4px 0;
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-top">
+      <div>
+        <div class="header-badge">Diagnóstico Tributário Confidencial</div>
+        <h1 style="margin-top:10px;">Relatório de Passivo Tributário</h1>
+        <h2>Drogaria Droga Silva Ltda</h2>
+      </div>
+      <div style="text-align:right; opacity:0.8;">
+        <div style="font-size:10px;">Data de emissão</div>
+        <div style="font-size:14px; font-weight:700;">24/06/2026</div>
+        <div style="font-size:10px; margin-top:6px;">Página 1 de 1</div>
+      </div>
+    </div>
+    <div class="header-meta">
+      <div class="header-meta-item"><strong>CNPJ</strong>23.673.123/0001-99</div>
+      <div class="header-meta-item"><strong>Município</strong>São Gotardo – MG</div>
+      <div class="header-meta-item"><strong>Atividade</strong>Comércio Farmacêutico (Drogaria)</div>
+      <div class="header-meta-item"><strong>Responsável</strong>Heider Marcos Silva Alves</div>
+      <div class="header-meta-item"><strong>Regime Atual</strong>Lucro Presumido (ex-Simples)</div>
+    </div>
+  </div>
+
+  <!-- TOTAL BANNER -->
+  <div class="total-banner">
+    <div>
+      <div class="total-banner-label">Débito Total Consolidado</div>
+      <div class="total-banner-value">R$ 819.606,95</div>
+      <div class="total-banner-sub">Valor apurado em 24/06/2026 · Inclui principal, multas e juros</div>
+    </div>
+    <div class="total-banner-right">
+      <div class="total-banner-label">Situação da Certidão</div>
+      <div style="font-size:16px; font-weight:700; margin-top:4px;">IRREGULAR</div>
+      <div class="total-banner-pills">
+        <span class="pill">49 inscrições na Dívida Ativa</span>
+        <span class="pill">8 processos judiciais</span>
+        <span class="pill">Protesto em cartório</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- SEÇÃO 1: RESUMO EXECUTIVO -->
+    <div class="section">
+      <div class="section-title">
+        <div class="section-number">1</div>
+        Resumo Executivo
+      </div>
+      <div class="resumo-box">
+        <p>Sua empresa acumula <strong>R$ 819.606,95</strong> em dívidas tributárias com o governo federal, abrangendo o período de <strong>2021 a 2026</strong>. Esses débitos incluem impostos sobre o lucro, contribuições ao INSS, contribuições sobre o faturamento e dívidas do período em que a empresa estava no Simples Nacional.</p>
+        <p>Uma parte das dívidas ainda está em fase administrativa na Receita Federal (<strong>R$ 47.368,21</strong>). O restante — <strong>R$ 772.238,74</strong> — já foi enviado para a Procuradoria da Fazenda Nacional, órgão responsável pela cobrança judicial da dívida ativa da União.</p>
+        <p>A boa notícia é que <strong>todos os débitos têm possibilidade de parcelamento em até 60 vezes</strong>, e simulações já foram realizadas. A regularização completa resultaria em um compromisso de aproximadamente <strong>R$ 12.864,22 por mês</strong> por 5 anos, além de uma entrada inicial de <strong>R$ 51.225,41</strong> referente ao grupo do Simples Nacional.</p>
+        <p>É urgente agir: algumas dívidas já têm <strong>processo judicial aberto</strong>, com risco imediato de bloqueio de contas bancárias e penhora de bens.</p>
+      </div>
+    </div>
+
+    <!-- SEÇÃO 2: VISÃO GERAL -->
+    <div class="section">
+      <div class="section-title">
+        <div class="section-number">2</div>
+        Visão Geral dos Débitos
+      </div>
+
+      <div class="overview-cards">
+        <div class="ov-card blue">
+          <div class="ov-card-label">Receita Federal</div>
+          <div class="ov-card-value">R$ 47.368</div>
+          <div class="ov-card-sub">Débitos 2026 não inscritos</div>
+        </div>
+        <div class="ov-card orange">
+          <div class="ov-card-label">Simples Nacional</div>
+          <div class="ov-card-value">R$ 256.127</div>
+          <div class="ov-card-sub">PGFN – 6 inscrições</div>
+        </div>
+        <div class="ov-card green">
+          <div class="ov-card-label">Previdenciário</div>
+          <div class="ov-card-value">R$ 277.594</div>
+          <div class="ov-card-sub">PGFN – 27 inscrições</div>
+        </div>
+        <div class="ov-card purple">
+          <div class="ov-card-label">IRPJ / CSLL / PIS / COFINS</div>
+          <div class="ov-card-value">R$ 238.517</div>
+          <div class="ov-card-sub">PGFN – 16 inscrições</div>
+        </div>
+      </div>
+
+      <div class="total-card">
+        <div>
+          <div class="total-card-label">Total Geral Consolidado</div>
+          <div class="total-card-value">R$ 819.606,95</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:10px; opacity:0.8;">Total na Receita Federal</div>
+          <div style="font-size:14px; font-weight:700;">R$ 47.368,21</div>
+          <div style="font-size:10px; opacity:0.8; margin-top:4px;">Total na Dívida Ativa (PGFN)</div>
+          <div style="font-size:14px; font-weight:700;">R$ 772.238,74</div>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Categoria</th>
+            <th>Onde está</th>
+            <th>Qtd. Dívidas</th>
+            <th style="text-align:right;">Valor Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Impostos de 2026 (IRPJ, CSLL, INSS, PIS, COFINS, IRRF)</td>
+            <td>Receita Federal</td>
+            <td>53 débitos</td>
+            <td class="valor">R$ 47.368,21</td>
+          </tr>
+          <tr>
+            <td>Simples Nacional (2021 a 2024)</td>
+            <td>Dívida Ativa – PGFN</td>
+            <td>6 inscrições</td>
+            <td class="valor">R$ 256.127,09</td>
+          </tr>
+          <tr>
+            <td>INSS e Contribuições Previdenciárias (2023 a 2026)</td>
+            <td>Dívida Ativa – PGFN</td>
+            <td>27 inscrições</td>
+            <td class="valor">R$ 277.594,37</td>
+          </tr>
+          <tr>
+            <td>Imposto de Renda, CSLL, PIS e COFINS (2024 a 2026)</td>
+            <td>Dívida Ativa – PGFN</td>
+            <td>16 inscrições</td>
+            <td class="valor">R$ 238.517,28</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3"><strong>TOTAL GERAL</strong></td>
+            <td class="valor"><strong>R$ 819.606,95</strong></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <!-- SEÇÃO 3: DETALHAMENTO -->
+    <div class="section">
+      <div class="section-title">
+        <div class="section-number">3</div>
+        Detalhamento dos Débitos
+      </div>
+
+      <div class="alert warning">
+        <div class="alert-icon">⚠️</div>
+        <div><strong>Declaração em aberto</strong>A declaração mensal (DCTFWeb) de março/2026 não foi entregue ao governo. Isso gera multa automática e precisa ser regularizada imediatamente.</div>
+      </div>
+
+      <div class="grupo-title">GRUPO 1 — Impostos de 2026 ainda na Receita Federal (não viraram processo judicial)</div>
+      <p class="subtitle">Vencimentos de janeiro a maio de 2026 · Total: R$ 47.368,21 (inclui multas e juros já aplicados)</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>O que é</th>
+            <th>O que significa</th>
+            <th>Período</th>
+            <th style="text-align:right;">Valor (c/ multa e juros)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>IRRF – Imposto de Renda Retido na Fonte</td>
+            <td>Desconto do salário dos funcionários não repassado</td>
+            <td>Jan a Abr/2026</td>
+            <td class="valor">R$ 2.080,06</td>
+          </tr>
+          <tr>
+            <td>PIS</td>
+            <td>Contribuição sobre o faturamento da empresa</td>
+            <td>Fev a Abr/2026</td>
+            <td class="valor">R$ 486,64</td>
+          </tr>
+          <tr>
+            <td>COFINS</td>
+            <td>Contribuição sobre o faturamento (semelhante ao PIS)</td>
+            <td>Fev a Abr/2026</td>
+            <td class="valor">R$ 2.246,11</td>
+          </tr>
+          <tr>
+            <td>IRPJ – Imposto de Renda da Empresa</td>
+            <td>Imposto calculado sobre o lucro da empresa</td>
+            <td>1º Trim/2026</td>
+            <td class="valor">R$ 6.350,02</td>
+          </tr>
+          <tr>
+            <td>CSLL – Contribuição Social sobre o Lucro</td>
+            <td>Contribuição calculada sobre o lucro</td>
+            <td>4º Trim/2025 e 1º Trim/2026</td>
+            <td class="valor">R$ 11.437,61</td>
+          </tr>
+          <tr>
+            <td>INSS dos funcionários</td>
+            <td>Valor descontado dos funcionários e não repassado</td>
+            <td>Jan a Abr/2026</td>
+            <td class="valor">R$ 6.416,18</td>
+          </tr>
+          <tr>
+            <td>INSS patronal (empresa)</td>
+            <td>Contribuição da empresa ao INSS</td>
+            <td>Jan a Abr/2026</td>
+            <td class="valor">R$ 14.692,69</td>
+          </tr>
+          <tr>
+            <td>Contribuições de terceiros (SESC, SENAC, SEBRAE, INCRA)</td>
+            <td>Contribuições obrigatórias para entidades de apoio</td>
+            <td>Jan a Abr/2026</td>
+            <td class="valor">R$ 3.659,45</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3">Subtotal Receita Federal</td>
+            <td class="valor">R$ 47.368,21</td>
+          </tr>
+        </tfoot>
+      </table>
+
+      <div class="grupo-title">GRUPO 2 — Dívida Ativa: Simples Nacional (2021 a 2024)</div>
+      <p class="subtitle">Período em que a empresa pagava tributos pelo regime simplificado</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Inscrição</th>
+            <th>Quando foi registrada</th>
+            <th>Protesto</th>
+            <th>Situação</th>
+            <th style="text-align:right;">Valor</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>60.4.21.133716-22</td>
+            <td>30/08/2021</td>
+            <td>SIM</td>
+            <td><span class="tag cobranca">Em cobrança</span></td>
+            <td class="valor">R$ 13.653,01</td>
+          </tr>
+          <tr>
+            <td>60.4.21.136166-76</td>
+            <td>06/09/2021</td>
+            <td>SIM</td>
+            <td><span class="tag cobranca">Em cobrança</span></td>
+            <td class="valor">R$ 3.833,89</td>
+          </tr>
+          <tr>
+            <td>60.4.23.165375-25</td>
+            <td>06/06/2023</td>
+            <td>SIM</td>
+            <td><span class="tag cobranca">Em cobrança</span></td>
+            <td class="valor" style="color:#c62828; font-weight:800;">R$ 136.155,98</td>
+          </tr>
+          <tr>
+            <td>60.4.23.250037-24</td>
+            <td>21/08/2023</td>
+            <td>SIM</td>
+            <td><span class="tag cobranca">Em cobrança</span></td>
+            <td class="valor">R$ 20.089,77</td>
+          </tr>
+          <tr>
+            <td>60.4.23.275194-42</td>
+            <td>30/10/2023</td>
+            <td>SIM</td>
+            <td><span class="tag cobranca">Em cobrança</span></td>
+            <td class="valor">R$ 41.563,98</td>
+          </tr>
+          <tr>
+            <td>60.4.24.431660-11</td>
+            <td>21/10/2024</td>
+            <td>SIM</td>
+            <td><span class="tag cobranca">Em cobrança</span></td>
+            <td class="valor">R$ 40.830,44</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="4">Subtotal – Simples Nacional</td>
+            <td class="valor">R$ 256.127,07</td>
+          </tr>
+        </tfoot>
+      </table>
+
+      <div class="grupo-title">GRUPO 3 — Dívida Ativa: Previdenciário / INSS (2023 a 2026)</div>
+      <p class="subtitle">27 inscrições referentes a contribuições ao INSS não pagas · Total: R$ 277.594,37</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Inscrição</th>
+            <th>Inscrito em</th>
+            <th>Protesto</th>
+            <th>Situação</th>
+            <th style="text-align:right;">Valor</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>60.4.23.156068-17</td><td>05/06/2023</td><td>SIM</td><td><span class="tag cobranca">Em cobrança</span></td><td class="valor">R$ 6.012,51</td></tr>
+          <tr><td>60.4.24.431675-06</td><td>21/10/2024</td><td>SIM</td><td><span class="tag cobranca">Em cobrança</span></td><td class="valor">R$ 3.960,08</td></tr>
+          <tr><td>60.4.24.431676-89</td><td>21/10/2024</td><td>SIM</td><td><span class="tag cobranca">Em cobrança</span></td><td class="valor">R$ 4.763,64</td></tr>
+          <tr><td>60.4.24.431677-60</td><td>21/10/2024</td><td>SIM</td><td><span class="tag cobranca">Em cobrança</span></td><td class="valor">R$ 2.639,97</td></tr>
+          <tr><td>60.4.24.431678-40</td><td>21/10/2024</td><td>SIM</td><td><span class="tag cobranca">Em cobrança</span></td><td class="valor">R$ 1.583,91</td></tr>
+          <tr><td>60.4.24.431679-21</td><td>21/10/2024</td><td>SIM</td><td><span class="tag cobranca">Em cobrança</span></td><td class="valor">R$ 2.187,85</td></tr>
+          <tr><td>60.4.24.431680-65</td><td>21/10/2024</td><td>Não</td><td><span class="tag cobranca">Em cobrança</span></td><td class="valor">R$ 483,79</td></tr>
+          <tr><td>60.4.24.431764-08</td><td>21/10/2024</td><td>SIM</td><td><span class="tag cobranca">Em cobrança</span></td><td class="valor">R$ 44.486,59</td></tr>
+          <tr><td>60.4.24.431765-99</td><td>21/10/2024</td><td>SIM</td><td><span class="tag cobranca">Em cobrança</span></td><td class="valor">R$ 71.207,98</td></tr>
+          <tr><td>60.4.24.431766-70</td><td>21/10/2024</td><td>SIM</td><td><span class="tag cobranca">Em cobrança</span></td><td class="valor">R$ 1.836,67</td></tr>
+          <tr><td>60.4.25.332742-47</td><td>24/10/2025</td><td>Não</td><td><span class="tag cobranca">Em cobrança</span></td><td class="valor">R$ 223,68</td></tr>
+          <tr><td>60.4.25.332743-28</td><td>24/10/2025</td><td>Não</td><td><span class="tag cobranca">Em cobrança</span></td><td class="valor">R$ 28.670,40</td></tr>
+          <tr><td>60.4.25.332744-09</td><td>24/10/2025</td><td>Não</td><td><span class="tag cobranca">Em cobrança</span></td><td class="valor">R$ 1.533,47</td></tr>
+          <tr><td>60.4.25.332745-90</td><td>24/10/2025</td><td>Não</td><td><span class="tag cobranca">Em cobrança</span></td><td class="valor">R$ 671,36</td></tr>
+          <tr><td>60.4.25.332746-70</td><td>24/10/2025</td><td>Não</td><td><span class="tag cobranca">Em cobrança</span></td><td class="valor">R$ 1.119,03</td></tr>
+          <tr><td>60.4.25.332747-51</td><td>24/10/2025</td><td>Não</td><td><span class="tag cobranca">Em cobrança</span></td><td class="valor">R$ 13.552,75</td></tr>
+          <tr><td>60.4.25.332748-32</td><td>24/10/2025</td><td>Não</td><td><span class="tag cobranca">Em cobrança</span></td><td class="valor">R$ 1.678,64</td></tr>
+          <tr><td>60.4.25.332749-13</td><td>24/10/2025</td><td>Não</td><td><span class="tag cobranca">Em cobrança</span></td><td class="valor">R$ 2.797,81</td></tr>
+          <tr><td>60.4.26.262432-01</td><td>16/06/2026</td><td>Não</td><td><span class="tag cobrada">A ser cobrada</span></td><td class="valor">R$ 7.056,02</td></tr>
+          <tr><td>60.4.26.262433-92</td><td>16/06/2026</td><td>Não</td><td><span class="tag cobrada">A ser cobrada</span></td><td class="valor">R$ 2.764,00</td></tr>
+          <tr><td>60.4.26.262434-73</td><td>16/06/2026</td><td>Não</td><td><span class="tag cobrada">A ser cobrada</span></td><td class="valor">R$ 1.105,51</td></tr>
+          <tr><td>60.4.26.262435-54</td><td>16/06/2026</td><td>Não</td><td><span class="tag cobrada">A ser cobrada</span></td><td class="valor">R$ 265,83</td></tr>
+          <tr><td>60.4.26.262479-75</td><td>16/06/2026</td><td>Não</td><td><span class="tag cobrada">A ser cobrada</span></td><td class="valor">R$ 47.422,43</td></tr>
+          <tr><td>60.4.26.262480-09</td><td>16/06/2026</td><td>Não</td><td><span class="tag cobrada">A ser cobrada</span></td><td class="valor">R$ 1.576,79</td></tr>
+          <tr><td>60.4.26.262481-90</td><td>16/06/2026</td><td>Não</td><td><span class="tag cobrada">A ser cobrada</span></td><td class="valor">R$ 368,35</td></tr>
+          <tr><td>60.4.26.262482-70</td><td>16/06/2026</td><td>Não</td><td><span class="tag cobrada">A ser cobrada</span></td><td class="valor">R$ 4.606,88</td></tr>
+          <tr><td>60.4.26.262483-51</td><td>16/06/2026</td><td>Não</td><td><span class="tag cobrada">A ser cobrada</span></td><td class="valor">R$ 23.018,43</td></tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="4">Subtotal – Previdenciário</td>
+            <td class="valor">R$ 277.594,37</td>
+          </tr>
+        </tfoot>
+      </table>
+
+      <div class="grupo-title">GRUPO 4 — Dívida Ativa: IRPJ, CSLL, COFINS e PIS (2024 a 2026)</div>
+      <p class="subtitle">Impostos federais do período após saída do Simples Nacional · Algumas inscrições com processo judicial aberto</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Inscrição</th>
+            <th>Tipo de imposto</th>
+            <th>Inscrito em</th>
+            <th>Situação</th>
+            <th style="text-align:right;">Valor</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>60.2.24.042178-11</td><td>Imposto de Renda (IRRF)</td><td>21/10/2024</td><td><span class="tag cobranca">Em cobrança</span></td><td class="valor">R$ 4.996,06</td></tr>
+          <tr><td>60.2.24.042180-36</td><td>Imposto de Renda (IRPJ)</td><td>21/10/2024</td><td><span class="tag ajuizada">⚠ Ajuizada</span></td><td class="valor" style="color:#c62828;">R$ 42.600,98</td></tr>
+          <tr><td>60.2.24.042184-60</td><td>Imposto de Renda (IRRF)</td><td>21/10/2024</td><td><span class="tag cobranca">Em cobrança</span></td><td class="valor">R$ 11.197,83</td></tr>
+          <tr><td>60.2.25.026103-56</td><td>Imposto de Renda (IRRF)</td><td>24/10/2025</td><td><span class="tag cobranca">Em cobrança</span></td><td class="valor">R$ 4.105,31</td></tr>
+          <tr><td>60.2.25.026137-03</td><td>Imposto de Renda (IRPJ)</td><td>24/10/2025</td><td><span class="tag cobranca">Em cobrança</span></td><td class="valor">R$ 19.833,60</td></tr>
+          <tr><td>60.2.26.031272-43</td><td>Imposto de Renda (IRPJ)</td><td>16/06/2026</td><td><span class="tag cobrada">A ser cobrada</span></td><td class="valor">R$ 27.556,80</td></tr>
+          <tr><td>60.2.26.031279-10</td><td>Imposto de Renda (IRRF)</td><td>16/06/2026</td><td><span class="tag cobrada">A ser cobrada</span></td><td class="valor">R$ 8.850,90</td></tr>
+          <tr><td>60.6.24.062740-48</td><td>Contribuição Social (CSLL)</td><td>21/10/2024</td><td><span class="tag ajuizada">⚠ Ajuizada</span></td><td class="valor" style="color:#c62828;">R$ 38.340,84</td></tr>
+          <tr><td>60.6.24.062743-90</td><td>COFINS</td><td>21/10/2024</td><td><span class="tag cobranca">Em cobrança</span></td><td class="valor">R$ 17.726,07</td></tr>
+          <tr><td>60.6.25.036945-95</td><td>Contribuição Social (CSLL)</td><td>24/10/2025</td><td><span class="tag cobranca">Em cobrança</span></td><td class="valor">R$ 17.850,19</td></tr>
+          <tr><td>60.6.25.036970-04</td><td>COFINS</td><td>24/10/2025</td><td><span class="tag cobranca">Em cobrança</span></td><td class="valor">R$ 6.299,53</td></tr>
+          <tr><td>60.6.26.043896-82</td><td>Contribuição Social (CSLL)</td><td>16/06/2026</td><td><span class="tag cobrada">A ser cobrada</span></td><td class="valor">R$ 18.506,26</td></tr>
+          <tr><td>60.6.26.043897-63</td><td>COFINS</td><td>16/06/2026</td><td><span class="tag cobrada">A ser cobrada</span></td><td class="valor">R$ 12.689,89</td></tr>
+          <tr><td>60.7.24.017603-67</td><td>PIS</td><td>21/10/2024</td><td><span class="tag cobranca">Em cobrança</span></td><td class="valor">R$ 3.848,79</td></tr>
+          <tr><td>60.7.25.012059-93</td><td>PIS</td><td>24/10/2025</td><td><span class="tag cobranca">Em cobrança</span></td><td class="valor">R$ 1.364,84</td></tr>
+          <tr><td>60.7.26.015692-88</td><td>PIS</td><td>16/06/2026</td><td><span class="tag cobrada">A ser cobrada</span></td><td class="valor">R$ 2.749,39</td></tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="4">Subtotal – IRPJ / CSLL / COFINS / PIS</td>
+            <td class="valor">R$ 238.517,28</td>
+          </tr>
+        </tfoot>
+      </table>
+
+      <div class="alert danger">
+        <div class="alert-icon">🚨</div>
+        <div><strong>Risco imediato de bloqueio judicial</strong>As inscrições 60.2.24.042180-36 (IRPJ – R$ 42.600,98) e 60.6.24.062740-48 (CSLL – R$ 38.340,84) estão com status "ATIVA AJUIZADA", o que significa que o governo já entrou com ação judicial para cobrar. Isso representa risco real e imediato de bloqueio de contas bancárias e penhora de bens da empresa.</div>
+      </div>
+    </div>
+
+    <!-- SEÇÃO 4: PARCELAMENTOS -->
+    <div class="section">
+      <div class="section-title">
+        <div class="section-number">4</div>
+        Possibilidades de Parcelamento
+      </div>
+
+      <p class="subtitle" style="margin-bottom:12px;">Simulações realizadas em 24/06/2026 no sistema da Receita Federal e da PGFN · Todos os grupos possuem parcelamento disponível</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Grupo de Dívidas</th>
+            <th>Modalidade</th>
+            <th style="text-align:center;">Parcelas</th>
+            <th style="text-align:right;">Entrada</th>
+            <th style="text-align:right;">Parcela Mensal</th>
+            <th style="text-align:right;">Total a Pagar</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Impostos 2026 – Receita Federal</td>
+            <td>Parcelamento Simplificado</td>
+            <td style="text-align:center;">60x</td>
+            <td style="text-align:right;">Não exige</td>
+            <td class="valor">R$ 789,47</td>
+            <td class="valor">R$ 47.368,21</td>
+          </tr>
+          <tr>
+            <td>Simples Nacional – PGFN</td>
+            <td>Parcelamento Convencional sem Garantia</td>
+            <td style="text-align:center;">60x</td>
+            <td style="text-align:right; font-weight:700; color:#c62828;">R$ 51.225,41</td>
+            <td class="valor">R$ 3.472,90</td>
+            <td class="valor">R$ 256.127,09</td>
+          </tr>
+          <tr>
+            <td>Previdenciário – PGFN</td>
+            <td>Parcelamento Convencional sem Garantia</td>
+            <td style="text-align:center;">60x</td>
+            <td style="text-align:right;">Não exige</td>
+            <td class="valor">R$ 4.626,57</td>
+            <td class="valor">R$ 277.594,37</td>
+          </tr>
+          <tr>
+            <td>IRPJ / CSLL / COFINS / PIS – PGFN</td>
+            <td>Parcelamento Convencional sem Garantia</td>
+            <td style="text-align:center;">60x</td>
+            <td style="text-align:right;">Não exige</td>
+            <td class="valor">R$ 3.975,28</td>
+            <td class="valor">R$ 238.517,28</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="4"><strong>Total Mensal (após quitação da entrada)</strong></td>
+            <td class="valor"><strong>R$ 12.864,22</strong></td>
+            <td class="valor"><strong>R$ 819.606,95</strong></td>
+          </tr>
+        </tfoot>
+      </table>
+
+      <div class="parc-summary">
+        <div class="parc-item">
+          <div class="parc-item-label">Pagamento Inicial</div>
+          <div class="parc-item-value">R$ 51.225,41</div>
+          <div class="parc-item-sub">Entrada do Simples Nacional</div>
+        </div>
+        <div class="parc-divider"></div>
+        <div class="parc-item">
+          <div class="parc-item-label">Parcela Mensal Total</div>
+          <div class="parc-item-value">R$ 12.864,22</div>
+          <div class="parc-item-sub">Soma de todos os grupos</div>
+        </div>
+        <div class="parc-divider"></div>
+        <div class="parc-item">
+          <div class="parc-item-label">Prazo</div>
+          <div class="parc-item-value">60 meses</div>
+          <div class="parc-item-sub">5 anos de parcelamento</div>
+        </div>
+        <div class="parc-divider"></div>
+        <div class="parc-item">
+          <div class="parc-item-label">Total Regularizado</div>
+          <div class="parc-item-value">R$ 819.606</div>
+          <div class="parc-item-sub">100% das dívidas parceláveis</div>
+        </div>
+      </div>
+
+      <p class="nota">Os valores das parcelas são corrigidos pela taxa SELIC e serão atualizados na data de adesão ao parcelamento. Os valores acima são estimativas baseadas nas simulações realizadas em 24/06/2026.</p>
+    </div>
+
+    <!-- SEÇÃO 5: PRÓXIMOS PASSOS -->
+    <div class="section">
+      <div class="section-title">
+        <div class="section-number">5</div>
+        Conclusão e Próximos Passos
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-badge urgente">Urgente<br/>Esta semana</div>
+          <div class="step-content">
+            <strong>Entregar a declaração de março/2026 (DCTFWeb)</strong>
+            <span>Declaração em aberto gera multa automática de R$ 500 a R$ 1.500. Deve ser enviada imediatamente para evitar penalidade adicional.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-badge urgente">Urgente<br/>Esta semana</div>
+          <div class="step-content">
+            <strong>Parcelar os impostos de 2026 na Receita Federal</strong>
+            <span>60 parcelas de R$ 789,47 sem necessidade de entrada. Evita que R$ 47.368,21 sejam inscritos na dívida ativa e virem processo judicial.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-badge alta">Alta<br/>15 dias</div>
+          <div class="step-content">
+            <strong>Regularizar as dívidas com processo judicial já aberto (IRPJ e CSLL)</strong>
+            <span>As inscrições 60.2.24.042180-36 (R$ 42.600,98) e 60.6.24.062740-48 (R$ 38.340,84) têm ação judicial em andamento. Risco real de bloqueio de conta bancária.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-badge media">Importante<br/>30 dias</div>
+          <div class="step-content">
+            <strong>Aderir ao parcelamento do INSS – PGFN</strong>
+            <span>60 parcelas de R$ 4.626,57 sem entrada. Regulariza R$ 277.594,37 de contribuições previdenciárias em aberto.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-badge media">Importante<br/>30 dias</div>
+          <div class="step-content">
+            <strong>Aderir ao parcelamento das demais dívidas federais – PGFN</strong>
+            <span>60 parcelas de R$ 3.975,28 sem entrada. Regulariza R$ 238.517,28 de IRPJ, CSLL, COFINS e PIS.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-badge planej">Planejamento<br/>Financeiro</div>
+          <div class="step-content">
+            <strong>Aderir ao parcelamento do Simples Nacional – PGFN</strong>
+            <span>Requer entrada de R$ 51.225,41 + 59 parcelas de R$ 3.472,90. Total: R$ 256.127,09. Importante para tirar os protestos em cartório.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="alert info" style="margin-top:16px;">
+        <div class="alert-icon">💡</div>
+        <div><strong>Orientação do escritório</strong>Entre em contato com sua contabilidade para iniciar os processos de parcelamento. Os valores exatos de cada parcela serão calculados pelo sistema do governo no momento da adesão. Quanto mais rápido agir, menor o crescimento dos juros e menor o risco de bloqueio judicial.</div>
+      </div>
+    </div>
+
+  </div><!-- fim content -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div>
+      <strong>Drogaria Droga Silva Ltda</strong> · CNPJ 23.673.123/0001-99 · São Gotardo – MG
+    </div>
+    <div style="text-align:right;">
+      Diagnóstico Tributário · Emissão: 24/06/2026<br/>
+      Baseado em documentos oficiais da Receita Federal e PGFN
+    </div>
+  </div>
+
+</div><!-- fim page -->
+</body>
+</html>
